@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>1.5× Video Super-Resolution · Visual Comparison</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">VSR</div>
+        <div>
+          <div class="brand-title">1.5× Video Super-Resolution · Visual Comparison</div>
+          <div class="brand-sub">
+            <span id="headerDatasetMeta">20 Clips · 1.5× Multi-AR · 24fps</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="grid">Sync Video Grid</button>
+        <button class="mode-tab" data-mode="curtain">Curtain Split</button>
+        <button class="mode-tab" data-mode="loupe">Detail Loupe</button>
+        <button class="mode-tab" data-mode="overview">Overview &amp; Metrics</button>
+      </nav>
+
+      <div class="topbar-right">
+        <button id="btnToggleSidebar" title="Toggle clip sidebar">☰ Clips</button>
+        <button id="btnShortcuts" title="Keyboard shortcuts">⌨ Shortcuts</button>
+      </div>
+    </header>
+
+    <div class="workspace-body">
+      <!-- Left Clip Rail -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-head">
+          <input type="text" id="clipSearch" class="search-input" placeholder="Filter clips (e.g. Clip-01, 9:16)..." />
+          <div class="filter-row" id="arFilters">
+            <button class="filter-pill active" data-ar="ALL">All</button>
+            <button class="filter-pill" data-ar="16:9">16:9</button>
+            <button class="filter-pill" data-ar="1:1">1:1</button>
+            <button class="filter-pill" data-ar="21:9">21:9</button>
+            <button class="filter-pill" data-ar="9:16">9:16</button>
+          </div>
+        </div>
+        <div class="clip-list" id="clipList"></div>
+      </aside>
+
+      <!-- Main Workspace -->
+      <main class="main-stage">
+        <!-- Clip Context Bar -->
+        <div class="clip-bar" id="clipBar">
+          <div class="clip-bar-left">
+            <button id="btnPrevClip" title="Previous clip ([)">← Prev</button>
+            <span class="clip-bar-title" id="activeClipTitle">Clip-01</span>
+            <button id="btnNextClip" title="Next clip (])">Next →</button>
+            <span class="meta-badge" id="activeClipRes">1344×768 → 2016×1152</span>
+            <span class="meta-badge" id="activeClipFrames">362f · 15.08s · 24fps</span>
+            <span class="meta-badge" id="activeClipAr">16:9</span>
+          </div>
+          <div class="clip-bar-right">
+            <span class="meta-badge" id="activeClipHfBadge"></span>
+          </div>
+        </div>
+
+        <!-- Mode-specific Toolbar -->
+        <div class="toolbar" id="modeToolbar"></div>
+
+        <!-- Synchronized Video Transport Bar -->
+        <div class="transport-bar" id="transportBar">
+          <button id="btnPlayPause" title="Play / Pause (Space)">▶ Play</button>
+          <button id="btnStepBack10" title="Back 10 frames (Shift+←)">«10f</button>
+          <button id="btnStepBack1" title="Previous frame (←)">‹1f</button>
+          <button id="btnStepFwd1" title="Next frame (→)">1f›</button>
+          <button id="btnStepFwd10" title="Forward 10 frames (Shift+→)">10f»</button>
+
+          <div class="timeline-wrap">
+            <div class="scrub-track">
+              <input type="range" id="scrubSlider" class="scrub-slider" min="0" max="10" step="0.01" value="0" />
+            </div>
+            <span class="timecode" id="timecode">0.00s / 0.00s · f0</span>
+          </div>
+
+          <div class="toolbar-group" id="kfJumpBtns">
+            <button class="kf-jump" data-kf="kf20">20%</button>
+            <button class="kf-jump" data-kf="kf50">50%</button>
+            <button class="kf-jump" data-kf="kf80">80%</button>
+          </div>
+
+          <select id="speedSelect" class="compact-select" title="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1.0×</option>
+            <option value="1.5">1.5×</option>
+          </select>
+
+          <button id="btnLoop" class="active" title="Toggle loop">↻ Loop</button>
+          <button id="btnMute" title="Mute / Unmute audio">🔇 Muted</button>
+        </div>
+
+        <!-- Scrollable Stage Body -->
+        <div class="main-scroll" id="stageContainer"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-content">
+      <div class="modal-head">
+        <strong id="modalTitle">Info</strong>
+        <button id="btnCloseModal">✕ Close</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
