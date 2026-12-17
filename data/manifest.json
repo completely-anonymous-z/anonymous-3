@@ -44,21 +44,21 @@
     },
     "model_a": {
       "n": 20,
-      "hf_sr": 0.04048,
-      "hf_gain_ratio": 1.35825,
-      "luma_drift_vs_lanc": 0.0018,
-      "rgb_l1_vs_lanc": 0.01578,
-      "temp_l1": 0.03343,
-      "temp_accel_flicker": 0.05338
+      "hf_sr": 0.04054,
+      "hf_gain_ratio": 1.35946,
+      "luma_drift_vs_lanc": 0.00179,
+      "rgb_l1_vs_lanc": 0.01501,
+      "temp_l1": 0.03346,
+      "temp_accel_flicker": 0.05339
     },
     "model_b": {
       "n": 20,
-      "hf_sr": 0.04174,
-      "hf_gain_ratio": 1.39466,
-      "luma_drift_vs_lanc": 0.00551,
-      "rgb_l1_vs_lanc": 0.01694,
-      "temp_l1": 0.03331,
-      "temp_accel_flicker": 0.05321
+      "hf_sr": 0.0418,
+      "hf_gain_ratio": 1.396,
+      "luma_drift_vs_lanc": 0.00554,
+      "rgb_l1_vs_lanc": 0.01618,
+      "temp_l1": 0.03333,
+      "temp_accel_flicker": 0.05323
     }
   },
   "clips": [
@@ -446,8 +446,8 @@
       ],
       "videos": {
         "lanczos": "./media/lanczos/clip_06.mp4",
-        "model_a": "./media/model_a/clip_06.mp4",
-        "model_b": "./media/model_b/clip_06.mp4"
+        "model_a": "./media/model_a/clip_06.mp4?v=ed154a72af35",
+        "model_b": "./media/model_b/clip_06.mp4?v=5cf520bcc5aa"
       },
       "metrics": {
         "lanczos": {
@@ -459,20 +459,20 @@
           "temp_accel_flicker": 0.05552
         },
         "model_a": {
-          "hf_sr": 0.04947,
-          "hf_gain_ratio": 1.0666,
-          "luma_drift_vs_lanc": 0.00426,
-          "rgb_l1_vs_lanc": 0.02653,
-          "temp_l1": 0.00987,
-          "temp_accel_flicker": 0.01341
+          "hf_sr": 0.05058,
+          "hf_gain_ratio": 1.0907,
+          "luma_drift_vs_lanc": 0.00391,
+          "rgb_l1_vs_lanc": 0.01119,
+          "temp_l1": 0.01037,
+          "temp_accel_flicker": 0.01361
         },
         "model_b": {
-          "hf_sr": 0.04993,
-          "hf_gain_ratio": 1.0767,
-          "luma_drift_vs_lanc": 0.00089,
-          "rgb_l1_vs_lanc": 0.02697,
-          "temp_l1": 0.00985,
-          "temp_accel_flicker": 0.01342
+          "hf_sr": 0.05118,
+          "hf_gain_ratio": 1.1035,
+          "luma_drift_vs_lanc": 0.00149,
+          "rgb_l1_vs_lanc": 0.01175,
+          "temp_l1": 0.01035,
+          "temp_accel_flicker": 0.01367
         }
       }
     },
